@@ -1,0 +1,1 @@
+VS Codeで開くには、このフォルダーを展開し、VS Codeの「ファイル」→「フォルダーを開く」から選択してください。index.htmlが画面、style.cssがデザイン、script.jsが操作部分です。

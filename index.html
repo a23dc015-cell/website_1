@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>おすすめの撮り方ガイド</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <div class="topline"><span></span><span></span></div>
+  <div class="progress" id="progress">
+    <div class="progress-step current"><span>✓</span><small>人数選択</small></div>
+    <i></i><div class="progress-step"><span>2</span><small>目的を選択</small></div>
+    <i></i><div class="progress-step"><span>3</span><small>撮影ガイド</small></div>
+    <i></i><div class="progress-step"><span>4</span><small>確認</small></div>
+  </div>
+
+  <section class="screen active" id="peopleScreen">
+    <div class="illustration">♧</div>
+    <h1>来店人数を選択してください</h1>
+    <p class="note">※あとから変更できます</p>
+    <div class="people-grid">
+      <button class="pick" data-people="1">1人</button>
+      <button class="pick" data-people="2">2人</button>
+      <button class="pick selected" data-people="3">3人</button>
+      <button class="pick fourth" data-people="4">4人</button>
+    </div>
+    <button class="next" id="peopleNext">次へ <span>›</span></button>
+  </section>
+
+  <section class="screen" id="menuScreen">
+    <div class="illustration">▤</div>
+    <h1>どちらをご利用しますか？</h1>
+    <button class="option-card" id="viewMenu"><span class="option-icon">▤</span><span><b>メニュー表を見る</b><small>料理やドリンクを選ぶことができます</small></span><em>›</em></button>
+    <button class="option-card" id="photoGuide"><span class="option-icon">📷</span><span><b>おすすめの撮り方を見つける</b><small>メニューに合わせた撮影方法をチェックできます</small></span><em>›</em></button>
+    <button class="text-back" data-back="peopleScreen">戻る</button>
+  </section>
+
+  <section class="screen" id="orderScreen">
+    <div class="camera-title">📷 <b>撮影したい内容を選択してください</b></div>
+    <p class="note">※なしも選択できます</p>
+    <div class="setting-card">
+      <label>🥤 ドリンクの数を選択</label>
+      <div class="pills" data-kind="drinks"><button class="chosen" data-value="0">なし</button><button data-value="1">1個</button><button data-value="2">2個</button><button data-value="3">3個</button><button data-value="4">4個</button></div>
+    </div>
+    <div class="setting-card">
+      <label>🍰 フードの数を選択</label>
+      <div class="pills" data-kind="foods"><button class="chosen" data-value="0">なし</button><button data-value="1">1個</button><button data-value="2">2個</button><button data-value="3">3個</button><button data-value="4">4個</button></div>
+    </div>
+    <div class="setting-card">
+      <label>▢ どのサイズで写真を撮りたいですか？</label>
+      <div class="formats">
+        <button class="format" data-format="Instagramストーリー"><span>▯</span><small>Instagram<br>ストーリー<br>(9:16)</small></button>
+        <button class="format chosen" data-format="Instagram投稿"><span>□</span><small>Instagram<br>投稿<br>(4:5)</small></button>
+        <button class="format" data-format="X投稿"><span>▯</span><small>X投稿<br>(3:4)</small></button>
+        <button class="format" data-format="横向き"><span>▭</span><small>横向き<br>(16:9)</small></button>
+      </div>
+    </div>
+    <button class="next" id="toConfirm">決定 <span>›</span></button>
+    <button class="text-back" data-back="menuScreen">戻る</button>
+  </section>
+
+  <section class="screen" id="confirmScreen">
+    <div class="illustration">✓</div>
+    <h1>選択内容を確認してください</h1>
+    <div class="summary" id="summary"></div>
+    <button class="next" id="showIdeas">おすすめの構図を見る <span>›</span></button>
+    <button class="text-back" data-back="orderScreen">戻る</button>
+  </section>
+
+  <section class="screen" id="resultScreen">
+    <div class="result-heading">📷 <b>おすすめの構図</b></div>
+    <p class="note" id="resultSummary"></p>
+    <div class="result-layout">
+      <div class="main-photo"><br></div>
+      <aside><b>撮影のポイント</b><small>・グッズと料理の位置を調整<br>・背景の余白を意識<br>・光の向きを確認</small></aside>
+    </div>
+    <h2>他の構図も見る</h2>
+    <div class="thumbs"><div>構図例 1</div><div>構図例 2</div><div>構図例 3</div></div>
+    <button class="share">♡ #CAFETOTTEをシェアする ›</button>
+    <button class="next" id="restart">最初に戻る</button>
+  </section>
+
+  <section class="screen" id="menuOnlyScreen">
+    <div class="illustration">▤</div><h1>メニュー表</h1>
+    <div class="menu-placeholder">メニュー画像<br></div>
+    <button class="text-back" data-back="menuScreen">戻る</button>
+  </section>
+  <div class="sparkle one">✧</div><div class="sparkle two">✦</div>
+</main>
+<script src="script.js"></script>
+</body></html>
